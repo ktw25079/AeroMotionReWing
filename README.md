@@ -6,7 +6,12 @@
 
 초기 해석에서는 윙이 한 바퀴 넘게 돌았습니다. 팀은 힌지의 강제 회전을 풀고, 공기력은 차체에, 서보 토크는 윙에 걸었습니다. 수정 후 66초 주행 해석에서 윙은 **4.56°~88.92°** 사이를 움직였습니다.
 
-[![31~35초의 목표각과 실제각. 목표각 85°에서 실제각은 33.5초에 51.0°, 34.0초에 83.4°](assets/wing-angle-response.png)](results/wing_angles_0p1s.csv)
+<a href="results/wing_angles_0p1s.csv">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wing-angle-response-dark.png">
+    <img src="assets/wing-angle-response.png" alt="31~35초의 목표각과 실제각. 목표각 85°에서 실제각은 33.5초에 51.0°, 34.0초에 83.4°">
+  </picture>
+</a>
 
 점선은 목표각, 실선은 해석에서 윙이 움직인 각도입니다. 목표각이 85°일 때 실제각은 33.5초에 51.0°, 34.0초에 83.4°였습니다.
 
