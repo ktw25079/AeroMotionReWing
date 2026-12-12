@@ -4,8 +4,9 @@
 
 ## 공력 검증 · Python 3
 
-```bash
-python analysis/stage43_accept_solver_aero.py results/stage43_r2_solver_applied_aero_validation.json acceptance.local.json
+```powershell
+$audit = "results/stage43_r2_solver_applied_aero_validation.json"
+python analysis/stage43_accept_solver_aero.py $audit acceptance.local.json
 ```
 
 [판정 코드](stage43_accept_solver_aero.py)는 솔버와 공력식의 오차, 힌지 상대각, 토크 한계 등을 검사합니다. [보관된 판정](../results/stage43_r2_solver_aero_acceptance.json)의 `checks` 8개와 `passed`는 모두 `true`입니다. `source_audit` 경로는 실행 환경마다 달라집니다. [초기 기준과 최종 기준의 차이](../results/README.md)
