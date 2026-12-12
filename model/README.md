@@ -15,7 +15,7 @@
 
 ## 윙각과 공력 계산
 
-힌지 상대각 $q$의 단위는 rad입니다. [솔버 식](TypeB_TEST.rmd#L1320-L1351)은 초기 장착각 5°를 더해 목표 윙각과 실제 윙각을 구합니다. 아래 식의 각도 출력 단위는 도(°)입니다.
+힌지 상대각 $q$의 단위는 rad입니다. [솔버 식](TypeB_TEST.rmd#L1320-L1351)은 장착각 5°를 더해 목표 윙각과 실제 윙각을 구합니다. 아래 식의 각도 출력 단위는 도(°)입니다.
 
 $$
 \alpha_{\mathrm{target}} = 5 + \frac{180}{\pi}q_{\mathrm{target}}, \qquad
@@ -26,14 +26,14 @@ $$
 
 $$
 C_L = \max(0,\ 0.65\sin(2\theta)), \qquad
-C_D = 0.12 + \sin^2\theta + \frac{C_L^2}{\pi e\,\mathrm{AR}}
+C_D = 0.12 + \sin^2\theta + \frac{C_L^2}{\pi \cdot e \cdot \mathrm{AR}}
 $$
 
 차량의 종방향 속도 $v$를 m/s로 환산한 뒤 [차체에 적용하는 힘](TypeB_TEST.rmd#L786-L794)을 N 단위로 계산합니다. 전진 시 항력은 음의 x축, 다운포스는 음의 z축 방향입니다.
 
 $$
-F_x = -\frac{1}{2}\rho S C_D\,v\lvert v\rvert, \qquad
-F_z = -\frac{1}{2}\rho S C_L\,v^2
+F_x = -\frac{1}{2}\rho S C_D \cdot v\lvert v\rvert, \qquad
+F_z = -\frac{1}{2}\rho S C_L \cdot v^2
 $$
 
 | 공기 밀도 $\rho$ | 기준 면적 $S$ | 종횡비 $\mathrm{AR}$ | 효율계수 $e$ |
