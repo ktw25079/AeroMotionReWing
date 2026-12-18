@@ -1,6 +1,16 @@
 # 모델 구성과 결과 재현
 
-[최종 모델](../model/README.md)은 강제 회전을 해제한 힌지에 토크를 가하고, 실제 윙각에 따른 공기력을 차체에 적용합니다. 아래 두 작업은 저장소 루트에서 보관된 결과만으로 실행할 수 있습니다.
+[최종 모델](../model/README.md)은 강제 회전을 해제한 힌지에 토크를 가하고, 실제 윙각에 따른 공기력을 차체에 적용합니다. 아래 계산과 그래프 생성은 저장소 루트에서 보관된 결과만으로 실행할 수 있습니다.
+
+## STEP 치수와 하중 대조 · Python 3.10 이상
+
+~~~bash
+python analysis/check_wing_design.py
+~~~
+
+[대조 코드](check_wing_design.py)는 표준 라이브러리만 사용합니다. 솔버 입력의 공력·제어식 9개를 확인하고, STEP의 윙 판 모서리와 세 부품의 Y축 범위를 읽어 지지부 간격을 계산합니다. 솔버 입력의 계수로 [같은 속도의 각도별 하중](../model/README.md)을 비교하고, [토크 상한](../results/README.md)을 6,601개 저장값과 대조합니다. STEP 처리는 이 조립체의 부품명과 좌표 배치에 맞췄습니다.
+
+[치수도](../cad/README.md)를 다시 그리려면 Matplotlib과 한글 글꼴(Pretendard, 맑은 고딕, Noto Sans CJK KR 또는 Apple SD Gothic Neo)을 설치한 뒤 `python analysis/plot_wing_dimensions.py`를 실행합니다.
 
 ## 공력 검증 · Python 3
 
