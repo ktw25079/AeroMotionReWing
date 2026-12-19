@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-"""Repair the user-modified Stage42J model into a stable active-wing model.
+"""Repair the Stage42J model into a stable active-wing model.
 
 The input model is treated as immutable.  A clean portable bundle is created
 and the following changes are made through the RecurDyn 2023 ProcessNet API:
 
-* disable the user-added force between the moving wing and a remote chassis
+* disable the offset force between the moving wing and a remote chassis
   marker;
 * remove the invalid state-dependent prescribed hinge Motion;
 * restore the validated torque-servo plus rotational regularizer;
@@ -466,7 +466,7 @@ def configure_entities(model) -> dict:
 
     unsafe.Active = False
     unsafe.Comment = (
-        "Stage43 disabled: user-added force joined the moving wing to a remote "
+        "Stage43 disabled: offset force joined the moving wing to a remote "
         "chassis marker and generated a large artificial hinge moment/360deg spin."
     )
 
