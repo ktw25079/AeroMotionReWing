@@ -6,9 +6,13 @@
 
 ~~~bash
 python analysis/check_wing_design.py
+python analysis/check_mount.py
+python analysis/check_response.py
 ~~~
 
 [대조 코드](check_wing_design.py)는 표준 라이브러리만 사용합니다. 솔버 입력의 공력·제어식 9개를 확인하고, STEP의 윙 판 모서리와 세 부품의 Y축 범위를 읽어 지지부 간격을 계산합니다. 솔버 입력의 계수로 [같은 속도의 각도별 하중](../model/README.md)을 비교하고, [토크 상한](../results/README.md)을 6,601개 저장값과 대조합니다. STEP 처리는 이 조립체의 부품명과 좌표 배치에 맞췄습니다.
+
+[조립체 검사](check_mount.py)는 부품표의 수량·체적을 그룹별로 대조하고, 바퀴 중심 간 거리와 [지지부 원통 두 개의 교차 체적](../cad/README.md)을 구합니다. [응답 검사](check_response.py)는 85° 명령 구간의 추종 시간과 다운포스의 초기 허용값 초과량을 계산합니다.
 
 [치수도](../cad/README.md)를 다시 그리려면 Matplotlib과 한글 글꼴(Pretendard, 맑은 고딕, Noto Sans CJK KR 또는 Apple SD Gothic Neo)을 설치한 뒤 `python analysis/plot_wing_dimensions.py`를 실행합니다.
 
@@ -19,7 +23,7 @@ $audit = "results/stage43_r2_solver_applied_aero_validation.json"
 python analysis/stage43_accept_solver_aero.py $audit acceptance.local.json
 ```
 
-[판정 코드](stage43_accept_solver_aero.py)는 솔버와 공력식의 오차, 힌지 상대각, 토크 한계 등을 검사합니다. [보관된 판정](../results/stage43_r2_solver_aero_acceptance.json)의 `checks` 8개와 `passed`는 모두 `true`입니다. `source_audit` 경로는 실행 환경마다 달라집니다. [초기 기준과 최종 기준의 차이](../results/README.md)
+[판정 코드](stage43_accept_solver_aero.py)는 솔버와 공력식의 오차, 힌지 상대각, 토크 한계 등을 검사합니다. [보관된 판정](../results/stage43_r2_solver_aero_acceptance.json)의 `checks` 8개와 `passed`는 모두 `true`입니다. `source_audit` 경로는 실행 환경마다 달라집니다. `rationale`에는 최대 오차와 허용값이 기준 힘에서 차지하는 비율을 각각 표시하도록 원본 설명의 계산 오류를 고쳤습니다. [초기 기준과 최종 기준의 차이](../results/README.md)
 
 ## 그래프 재현 · MATLAB
 
