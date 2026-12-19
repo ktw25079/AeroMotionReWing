@@ -82,12 +82,21 @@ def main():
     if not math.isclose(area, 0.05244) or round(span / chord, 2) != 2.75:
         raise ValueError("Check panel dimensions against expressions 36 and 38")
 
+    # Sensitivity only. Same isotropic material, planform and thin-plate model.
+    for delta in (-0.2, 0.0, 0.2):
+        t = thickness + delta
+        ratio = t / thickness
+        print(f"Plate {t:.1f} mm: {area*1000*t:.3f} cm^3, "
+              f"mass {ratio-1:+.2%}, flexural rigidity {ratio**3-1:+.2%}")
+
     opening, width, left, right = mount_widths()
     print(f"Axial projection (mm): opening {opening:g}, insert {width:g}, gaps {left:g}, {right:g}")
     speed = 26.805  # Model peak longitudinal speed, held fixed for this comparison
     for angle in (5, 40, 45, 85):
         drag, down = aero(angle, speed)
         print(f"{angle:2} deg at {speed} km/h: drag {drag:.4f} N, downforce {down:.4f} N")
+        if angle in (40, 85):
+            print(f"  Hinge moment per 10 mm of lever arm: {math.hypot(drag, down)*.01:.4f} N m")
     for label, v40, v45 in zip(("Drag", "Downforce"), aero(40, speed), aero(45, speed)):
         print(f"{label} reduction from 45 to 40 deg: {100*(1-v40/v45):.2f}%")
     print(f"Drag reduction 40 to 5 deg: {100*(1-aero(5,speed)[0]/aero(40,speed)[0]):.2f}%")
