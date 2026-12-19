@@ -25,7 +25,9 @@ def response():
         if len(points) == 1:
             continue
         start, _, initial = points[0]
-        print(f"{start:.2f} to {points[-1][0]:.2f} s, initial angle {initial:.3f} deg")
+        end = points[-1][0]
+        duration = end - start  # elapsed time between the first and last 85-degree samples
+        print(f"{start:.2f} to {end:.2f} s ({duration:.2f} s), initial angle {initial:.3f} deg")
         for band in (5, 2, 1):
             last_outside = max((i for i, (_, g, v) in enumerate(points) if abs(g-v) > band),
                                default=-1)
@@ -33,7 +35,9 @@ def response():
                 print(f"  +/-{band} deg: not maintained")
                 continue
             reached = points[last_outside + 1][0]
-            print(f"  +/-{band} deg: {reached:.2f} s ({reached-start:.2f} s after target)")
+            delay = reached - start
+            print(f"  +/-{band} deg: {reached:.2f} s, delay {delay:.2f} s "
+                  f"({100*delay/duration:.1f}% of interval), held for {end-reached:.2f} s")
 
 
 def review_fz():
