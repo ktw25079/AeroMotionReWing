@@ -85,9 +85,11 @@ def main():
     opening, width, left, right = mount_widths()
     print(f"Axial projection (mm): opening {opening:g}, insert {width:g}, gaps {left:g}, {right:g}")
     speed = 26.805  # Model peak longitudinal speed, held fixed for this comparison
-    for angle in (5, 40, 85):
+    for angle in (5, 40, 45, 85):
         drag, down = aero(angle, speed)
         print(f"{angle:2} deg at {speed} km/h: drag {drag:.4f} N, downforce {down:.4f} N")
+    for label, v40, v45 in zip(("Drag", "Downforce"), aero(40, speed), aero(45, speed)):
+        print(f"{label} reduction from 45 to 40 deg: {100*(1-v40/v45):.2f}%")
     print(f"Drag reduction 40 to 5 deg: {100*(1-aero(5,speed)[0]/aero(40,speed)[0]):.2f}%")
 
     with (ROOT / "results/wing_response_0p01s.csv").open(encoding="utf-8-sig") as file:
