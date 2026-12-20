@@ -16,6 +16,29 @@ python analysis/check_response.py
 
 [치수도](../cad/README.md)를 다시 그리려면 Matplotlib과 한글 글꼴(Pretendard, 맑은 고딕, Noto Sans CJK KR 또는 Apple SD Gothic Neo)을 설치한 뒤 `python analysis/plot_wing_dimensions.py`를 실행합니다.
 
+## 목표각과 토크 채널 대조
+
+[목표각 검사](check_target.py)는 [입력·출력 301행](../results/target_trace.csv)과 기존 윙각 CSV, 솔버 식을 대조합니다. 첫 명령은 Python 3.10 이상에서 표준 라이브러리만 사용합니다.
+
+~~~bash
+python analysis/check_target.py
+python analysis/plot_target.py
+~~~
+
+[확대 그래프](plot_target.py)는 Matplotlib과 한글 글꼴이 필요합니다. 29.40~29.60초의 목표각과 재계산값, 지령과 적용 토크를 두 테마로 저장합니다.
+
+<details>
+<summary>원본 Plot에서 16개 열 검증 및 추출</summary>
+
+~~~bash
+git lfs pull --include="results/Plot_66s.zip"
+python analysis/check_target.py --plot
+~~~
+
+[Plot 읽기](read_plot.py)는 보관된 2023 형식의 단위와 채널명을 확인합니다. 6,601행 중 29~32초의 원본 301행과 CSV를 대조합니다. CSV를 다시 만들려면 `--plot` 대신 `--write`를 사용합니다. 시간은 초, 힌지각은 rad, 윙각은 도, 토크는 N·mm에서 N·m로 환산한 값입니다.
+
+</details>
+
 ## 공력 검증 · Python 3
 
 ```powershell
