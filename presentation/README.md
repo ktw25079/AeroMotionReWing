@@ -6,6 +6,8 @@
 
 [실물 주행 영상](../prototype/wing-driving.mp4) · [RecurDyn 주행 영상](../results/driving.mp4)
 
+[목표각 기록 대조](../results/target_trace.md)에서는 발표 후 원본 Plot의 제어 입력과 토크를 다시 비교했습니다.
+
 ## 고정윙 비교 조건
 
 발표 자료 24쪽의 고정윙 5°는 코너 비교에 해당합니다. 직선과 코너의 비교 기준이 다르므로 구간별로 읽어야 합니다.
